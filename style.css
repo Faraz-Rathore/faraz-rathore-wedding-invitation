@@ -145,12 +145,12 @@ html:not(.js) #opening{display:none}
 /* ---------- scratch to reveal ---------- */
 .reveal{height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2svh,20px);padding:30px var(--gr) 70px var(--gl);text-align:center}
 .scratch{position:relative;width:min(92vw,620px);height:clamp(190px,32svh,260px);border-radius:10px;box-shadow:0 40px 70px -30px #000,0 0 0 1px var(--gold-lo),0 0 0 7px rgba(20,5,8,.85),0 0 0 8px var(--line)}
-.dates{position:absolute;inset:0;overflow:hidden;border-radius:inherit;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;align-content:center;padding:22px 10px 18px;background:radial-gradient(120% 120% at 50% 0%,#5e0f22,#2a050d 70%)}
+.dates{position:absolute;inset:0;overflow:hidden;border-radius:inherit;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;align-content:center;padding:18px 08px 16px;background:radial-gradient(120% 120% at 50% 0%,#5e0f22,#2a050d 70%)}
 .dates>div{display:flex;flex-direction:column;justify-content:center;align-items:center}
 .dates>div+div{border-left:1px solid var(--line)}
-.dates b{font:500 clamp(3.2rem,11vw,5.6rem)/.95 var(--f-serif);color:var(--gold-hi)}
-.dates span{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:8px}
-.dates p{grid-column:1/-1;font:italic 400 clamp(1.2rem,3.6vw,1.6rem) var(--f-serif)}
+.dates b{font:500 clamp(2.1rem,6.5vw,3.6rem)/1 var(--f-sans);letter-spacing:.035em;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+.dates span{font:400 .62rem/1.4 var(--f-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+.dates p{grid-column:1/-1;font:400 clamp(1rem,3vw,1.25rem)/1.35 var(--f-sans);letter-spacing:.04em}
 .coat,.glitter{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .coat{touch-action:none;cursor:crosshair;transition:opacity 1s}
 .glitter{inset:-90px -20px;width:calc(100% + 40px);height:calc(100% + 180px);pointer-events:none}
@@ -166,8 +166,8 @@ html:not(.js) #opening{display:none}
 .count{display:flex}
 .count>div{min-width:clamp(66px,17vw,96px);display:flex;flex-direction:column;align-items:center}
 .count>div+div{border-left:1px solid var(--line)}
-.count b{font:500 clamp(1.7rem,5vw,2.4rem)/1.1 var(--f-serif);font-variant-numeric:tabular-nums;color:var(--gold-hi)}
-.count span{font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.count b{font:500 clamp(1.55rem,4.5vw,2.1rem)/1.1 var(--f-sans);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+.count span{font:400 .56rem/1.4 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- events: one grid and type system, three personalities ---------- */
 .t-mehndi{--accent:#eac24a;--line:rgba(222,190,90,.34);--glass:rgba(24,28,9,.64);--neon:#ffc83d}
@@ -387,7 +387,7 @@ html:not(.js) #opening{display:none}
 @media (max-height:700px){.bismillah img{height:112px}.name{font-size:3.1rem}.hero{padding-top:56px;padding-bottom:62px}.hero-col{gap:5px}.hero .divider,.hero>.cue{display:none}}
 @media (max-height:560px) and (orientation:landscape){
   .bismillah img{height:84px}.translation{font-size:.9rem}.hosts{font-size:1rem}.hosts span{font-size:.85rem;max-width:60ch}.names{flex-direction:row;gap:16px;align-items:baseline}.name{font-size:2.6rem}.sub{display:none}
-  .reveal{min-height:0;gap:6px;padding-block:8px}.reveal .display{font-size:2.1rem}.scratch{height:46svh}.dates{padding:8px}.dates b{font-size:2.6rem}.reveal .count b{font-size:1.2rem}.reveal .after .cue{display:none}
+  .reveal{min-height:0;gap:6px;padding-block:8px}.reveal .display{font-size:2.1rem}.scratch{height:46svh}.dates{padding:8px}.dates b{font-size:1.9rem}.reveal .count b{font-size:1.2rem}.reveal .after .cue{display:none}
   .photo{--ph:70svh}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -470,17 +470,16 @@ html:not(.js) #opening{display:none}
 @keyframes cuedown{0%{stroke-dasharray:0 30;opacity:0}30%{opacity:1}70%{stroke-dasharray:30 30;opacity:1}100%{stroke-dasharray:30 30;opacity:0}}
 @keyframes cuehead{0%,20%{transform:translateY(-8px);opacity:0}60%{transform:none;opacity:1}100%{opacity:0}}
 
-/* skip centred; scroll cue lower */
-#skip-show{right:auto;left:50%;translate:-50% 0;padding:0 20px 0 calc(20px + .3em)}
-#scrollcue{bottom:calc(4px + env(safe-area-inset-bottom,0px));padding:6px 18px;gap:4px}
-#scrollcue svg{height:26px}
-#skip-show{position:absolute;left:50%;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));translate:-50% 0;margin:0}
-
-/* music toggle */
-.music-btn{position:fixed;z-index:120;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--gold-hi);background:rgba(24,5,10,.5);border:1px solid rgba(217,189,136,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:0}
-.music-btn[hidden]{display:none}
-.music-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.music-btn svg path:first-child{fill:currentColor;fill-opacity:.2}
-.music-btn .x{display:none}
-.music-btn.off .w{display:none}.music-btn.off .x{display:block}
-.music-btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+/* ---------- mobile opening controls: centered skip and clear scroll cue ---------- */
+@media (max-width:899px) and (orientation:portrait){
+  #skip-show{
+    left:50%;
+    right:auto;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%);
+    white-space:nowrap;
+  }
+  #scrollcue{
+    bottom:calc(48px + env(safe-area-inset-bottom,0px));
+  }
+}
