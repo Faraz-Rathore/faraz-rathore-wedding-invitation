@@ -469,3 +469,17 @@ html:not(.js) #opening{display:none}
 #scrollcue .hd{animation:cuehead 2.2s ease-in-out infinite}
 @keyframes cuedown{0%{stroke-dasharray:0 30;opacity:0}30%{opacity:1}70%{stroke-dasharray:30 30;opacity:1}100%{stroke-dasharray:30 30;opacity:0}}
 @keyframes cuehead{0%,20%{transform:translateY(-8px);opacity:0}60%{transform:none;opacity:1}100%{opacity:0}}
+
+/* ---------- mobile opening controls: centered skip and clear scroll cue ---------- */
+@media (max-width:899px) and (orientation:portrait){
+  #skip-show{
+    left:50%;
+    right:auto;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%);
+    white-space:nowrap;
+  }
+  #scrollcue{
+    bottom:calc(48px + env(safe-area-inset-bottom,0px));
+  }
+}
