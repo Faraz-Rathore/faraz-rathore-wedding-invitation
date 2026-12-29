@@ -202,7 +202,6 @@ html:not(.js) #opening{display:none}
   .photo{--ph:min(66svh,540px,64vw)}
   .stage{padding-top:44px}
 }
-
 /* ---------- neon: thin light that is drawn by the scroll ---------- */
 .neon{--draw:1;overflow:visible;fill:none;pointer-events:none;color:var(--neon,#f0c987)}
 .neon path{stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--draw))}
@@ -387,7 +386,7 @@ html:not(.js) #opening{display:none}
 @media (max-height:700px){.bismillah img{height:112px}.name{font-size:3.1rem}.hero{padding-top:56px;padding-bottom:62px}.hero-col{gap:5px}.hero .divider,.hero>.cue{display:none}}
 @media (max-height:560px) and (orientation:landscape){
   .bismillah img{height:84px}.translation{font-size:.9rem}.hosts{font-size:1rem}.hosts span{font-size:.85rem;max-width:60ch}.names{flex-direction:row;gap:16px;align-items:baseline}.name{font-size:2.6rem}.sub{display:none}
-  .reveal{min-height:0;gap:6px;padding-block:8px}.reveal .display{font-size:2.1rem}.scratch{height:46svh}.dates{padding:8px}.dates b{font-size:1.9rem}.reveal .count b{font-size:1.2rem}.reveal .after .cue{display:none}
+  .reveal{min-height:0;gap:6px;padding-block:8px}.reveal .display{font-size:2.1rem}.scratch{height:46svh}.dates{padding:8px}.dates b{font-size:2.6rem}.reveal .count b{font-size:1.2rem}.reveal .after .cue{display:none}
   .photo{--ph:70svh}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -470,16 +469,17 @@ html:not(.js) #opening{display:none}
 @keyframes cuedown{0%{stroke-dasharray:0 30;opacity:0}30%{opacity:1}70%{stroke-dasharray:30 30;opacity:1}100%{stroke-dasharray:30 30;opacity:0}}
 @keyframes cuehead{0%,20%{transform:translateY(-8px);opacity:0}60%{transform:none;opacity:1}100%{opacity:0}}
 
-/* ---------- mobile opening controls: centered skip and clear scroll cue ---------- */
-@media (max-width:899px) and (orientation:portrait){
-  #skip-show{
-    left:50%;
-    right:auto;
-    bottom:calc(16px + env(safe-area-inset-bottom,0px));
-    transform:translateX(-50%);
-    white-space:nowrap;
-  }
-  #scrollcue{
-    bottom:calc(48px + env(safe-area-inset-bottom,0px));
-  }
-}
+/* skip centred; scroll cue lower */
+#skip-show{right:auto;left:50%;translate:-50% 0;padding:0 20px 0 calc(20px + .3em)}
+#scrollcue{bottom:calc(4px + env(safe-area-inset-bottom,0px));padding:6px 18px;gap:4px}
+#scrollcue svg{height:26px}
+#skip-show{position:absolute;left:50%;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));translate:-50% 0;margin:0}
+
+/* music toggle */
+.music-btn{position:fixed;z-index:120;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--gold-hi);background:rgba(24,5,10,.5);border:1px solid rgba(217,189,136,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:0}
+.music-btn[hidden]{display:none}
+.music-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.music-btn svg path:first-child{fill:currentColor;fill-opacity:.2}
+.music-btn .x{display:none}
+.music-btn.off .w{display:none}.music-btn.off .x{display:block}
+.music-btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
