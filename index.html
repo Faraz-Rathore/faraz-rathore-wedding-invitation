@@ -13,6 +13,18 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/bristone.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
+<style>
+@media (max-width: 767px) {
+  #skip-show {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+  #scrollcue {
+    transform: translateY(18px) !important;
+  }
+}
+</style>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -212,6 +224,7 @@
       <section class="dress">
         <h3 class="k">Dress Code</h3>
         <ul class="swatches"><li style="--c:#b3121f">Red</li><li style="--c:#661024">Maroon</li><li style="--c:#0c0a0b">Black</li></ul>
+        <p class="s">Red, Maroon, Black or any dark colour</p>
       </section>
     </div>
   </div>
@@ -253,6 +266,7 @@
       <section class="dress">
         <h3 class="k">Dress Code</h3>
         <ul class="swatches"><li style="--c:#8d919a">Grey</li><li style="--c:#0b0b0d">Black</li><li style="--c:#27478f">Blue</li><li style="--c:#6b4630">Brown</li></ul>
+        <p class="s">Grey, Black, Blue or Brown</p>
       </section>
     </div>
   </div>
